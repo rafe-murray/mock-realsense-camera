@@ -5,26 +5,14 @@ def generate_launch_description():
     return LaunchDescription([
         Node(
             package='mock_realsense_camera',
-            executable='mock_rgb_publisher',
+            executable='mock_realsense_publisher',
+            name='mock_realsense_publisher',
+            output='screen',
             parameters=[{
-                'image_folder': 'data/rgb',
-                'image_rate': 10.0,
-            }],
-        ),
-        Node(
-            package='mock_realsense_camera',
-            executable='mock_depth_publisher',
-            parameters=[{
-                'image_folder': 'data/depth',
-                'image_rate': 10.0,
-            }],
-        ),
-        Node(
-            package='mock_realsense_camera',
-            executable='mock_camera_info_publisher',
-            parameters=[{
+                'rgb_folder': 'data/rgb',
+                'depth_folder': 'data/depth',
                 'camera_info_path': 'config/realsense_camera_info.yaml',
-                'publish_rate': 10.0,
+                'image_rate': 10.0,
             }],
         ),
     ])
